@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stopwatch | Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="shortcut icon" href="hackerEMENG-removebg-preview.png" type="image/x-icon" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        body {
+            background: repeating-radial-gradient(#0f0e0e, #2f3c44, #1c1c1c, #0c0c0c, #000000);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        nav {
+            background: rgba(255 255 255 / 0.05);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(138, 137, 137, 0.174);
+            box-shadow: 0 8px 20px 0 rgba(246, 246, 246, 0.108);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 50;
+        }
+
+        /* Main container */
+        main {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 6rem 1rem 4rem;
+            /* top padding to avoid navbar */
+        }
+
+        /* Stopwatch container */
+        .stopwatch-container {
+            background: rgba(255 255 255 / 0.1);
+            backdrop-filter: blur(10px);
+            border: 3.3px solid rgba(138, 137, 137, 0.174);
+            box-shadow: 19px 15px 8px rgba(0, 0, 0, 0.467), 16px 15px 20px rgb(15, 15, 15) inset;
+            border-radius: 42px;
+            max-width: 450px;
+            width: 100%;
+            height: 128px;
+            padding: 1.5rem 2.5rem;
+            text-align: center;
+            color: #f0f0f0;
+        }
+
+        /* Display */
+        #display {
+            font-family: 'Courier New', monospace;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            margin-bottom: 1.5rem;
+            user-select: none;
+        }
+
+        /* Buttons container */
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255 255 255 / 0.05);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(138, 137, 137, 0.174);
+            box-shadow: 0 -8px 20px 0 rgba(246, 246, 246, 0.108);
+            padding: 1rem 1rem 2rem;
+            color: #ccc;
+            text-align: center;
+            font-size: 0.9rem;
+            user-select: none;
+        }
+
+        footer p {
+            margin: 0.3rem 0;
+        }
+
+        /* Responsive font sizes */
+        @media (max-width: 480px) {
+            #display {
+                font-size: 2.5rem;
+            }
+
+            .stopwatch-container {
+                padding: 1rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <p class="text-2xl font-bold text-white/80 select-none">Stopwatch</p>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="stopwatch-container md:mt-0">
+            <div id="display">00:00:00:00</div>
+            <div class="btn-group mb-4 mt-[60px]">
+                <button id="startBtn"
+                    class="btn bg-zinc-100 text-zinc-950 px-6 py-3 rounded-lg hover:text-white shadow-lg font-semibold hover:bg-emerald-700 focus:outline-none transition transform hover:scale-105">
+                    Start
+                </button>
+                <button id="stopBtn"
+                    class="btn bg-red-500 text-white px-6 py-3 rounded-lg shadow-lg hover:bg-red-600 focus:outline-none transition transform hover:scale-105"
+                    disabled>
+                </button>
+                <button id="resetBtn"
+                    class="btn text-zinc-950 bg-zinc-100 px-6 py-3 rounded-lg hover:text-white shadow-lg font-semibold hover:bg-red-700 focus:outline-none transition transform hover:scale-105">
+                    Reset
+                </button>
+            </div>
+            <ul id="lapList" class="max-h-48 overflow-y-auto text-left text-zinc-300 font-mono text-sm space-y-1"></ul>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p class="font-semibold" style="font-size: 16.7px;">Stopwatch | Digital</p>
+        <div class="flex justify-center space-x-8 mb-[13px] mt-4">
+            <a href="https://www.facebook.com/azan.455732" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fab fa-facebook text-xl"></i>
+            </a>
+            <a href="https://www.tiktok.com/@zqan80s__?_t=ZS-8wvlHA60Kim&_r=1"
+                class="text-gray-400 hover:text-white transition-colors">
+                <i class="fab fa-tiktok text-xl"></i>
+            </a>
+            <a href="https://www.instagram.com/niuy80s?igsh=cWNhcm4xYmtxdnZn"
+                class="text-gray-400 hover:text-white transition-colors">
+                <i class="fab fa-instagram text-xl"></i>
+            </a>
+            <a href="https://github.com/AzanGampro" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fab fa-github text-xl"></i>
+            </a>
+            <a href="https://t.me/EmengCTA" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fab fa-telegram text-xl"></i>
+            </a>
+        </div>
+        <p style="max-width: 400px; margin: 0.5rem auto;">
+            A stopwatch is a tool used to measure time accurately. Stopwatches help us determine our pace and improve
+            our
+            performance in various activities.
+        </p>
+        <p style="font-size: 13.6px;">&copy; 2025 Azandwiutama | EmengCTA.ZTO</p>
+    </footer>
+
+    <script>
+        let startTime = 0;
+        let updatedTime = 0;
+        let difference = 0;
+        let tInterval;
+        let running = false;
+        let lapCount = 1;
+
+        const display = document.getElementById('display');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const lapBtn = document.getElementById('lapBtn');
+        const lapList = document.getElementById('lapList');
+
+        function startTimer() {
+            if (!running) {
+                startTime = new Date().getTime() - difference;
+                tInterval = setInterval(updateTime, 10);
+                running = true;
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+                lapBtn.disabled = false;
+                startBtn.textContent = 'Resume';
+            }
+        }
+
+        function stopTimer() {
+            if (running) {
+                clearInterval(tInterval);
+                running = false;
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                lapBtn.disabled = true;
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(tInterval);
+            difference = 0;
+            running = false;
+            display.innerHTML = "00:00:00:00";
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            lapBtn.disabled = true;
+            startBtn.textContent = 'Start';
+            lapList.innerHTML = '';
+            lapCount = 1;
+        }
+
+        function updateTime() {
+            updatedTime = new Date().getTime();
+            difference = updatedTime - startTime;
+
+            let hours = Math.floor(difference / (1000 * 60 * 60));
+            let minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            let seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            let milliseconds = Math.floor((difference % 1000) / 10);
+
+            display.innerHTML =
+                formatTime(hours) +
+                ":" +
+                formatTime(minutes) +
+                ":" +
+                formatTime(seconds) +
+                ":" +
+                formatMilliseconds(milliseconds);
+        }
+
+        function formatTime(time) {
+            return time < 10 ? "0" + time : time;
+        }
+
+        function formatMilliseconds(ms) {
+            return ms < 10 ? "0" + ms : ms;
+        }
+
+        function addLap() {
+            if (running) {
+                const currentTime = display.innerHTML;
+                const li = document.createElement('li');
+                li.className = 'bg-gray-700 bg-opacity-30 p-2 rounded';
+                li.textContent = `Lap ${lapCount}: ${currentTime}`;
+                lapList.appendChild(li);
+                lapCount++;
+                // Scroll lap list to bottom
+                lapList.scrollTop = lapList.scrollHeight;
+            }
+        }
+
+        startBtn.addEventListener('click', startTimer);
+        stopBtn.addEventListener('click', stopTimer);
+        resetBtn.addEventListener('click', resetTimer);
+        lapBtn.addEventListener('click', addLap);
+    </script>
+</body>
+
+</html>
